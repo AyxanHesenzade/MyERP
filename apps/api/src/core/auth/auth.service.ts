@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { BadRequestException, ForbiddenException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { hash, verify } from '@node-rs/argon2';
-import { and, asc, eq, gt, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, eq, gt, isNull, ne, sql, type SQL } from 'drizzle-orm';
 import type { Database } from '../db/client.js';
 import { DB } from '../db/db.module.js';
 import { companies, companyModules, memberModules, memberships, sessions, users } from '../db/schema.js';
@@ -47,7 +47,12 @@ export class AuthService {
     return { token, ctx };
   }
 
-  async resolve(token: string): Promise<Ctx | null> {
+  resolve(token: string) { return this.context(eq(sessions.tokenHash, sha256(token))); }
+
+  /** Səhər bildirişi üçün: sessiya bağlanıbsa, `null`. */
+  resolveSession(id: string) { return this.context(eq(sessions.id, id)); }
+
+  private async context(session: SQL): Promise<Ctx | null> {
     const [row] = await this.db.select({
       sessionId: sessions.id, userId: users.id, fullName: users.fullName, login: users.login,
       mustChangePassword: users.mustChangePassword, isPlatformAdmin: users.isPlatformAdmin,
@@ -59,7 +64,7 @@ export class AuthService {
       .innerJoin(memberships, and(eq(memberships.userId, users.id), isNull(memberships.disabledAt)))
       .innerJoin(companies, and(eq(companies.id, memberships.companyId), isNull(companies.archivedAt)))
       .where(and(
-        eq(sessions.tokenHash, sha256(token)), isNull(sessions.revokedAt),
+        session, isNull(sessions.revokedAt),
         gt(sessions.expiresAt, new Date()), isNull(users.disabledAt)))
       .orderBy(asc(memberships.createdAt)).limit(1);
     return row ?? null;

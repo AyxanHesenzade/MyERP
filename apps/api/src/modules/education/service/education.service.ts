@@ -114,6 +114,12 @@ export class EducationService {
     });
   }
 
+  async morning(ctx: Ctx, day: string): Promise<string[]> {
+    const time = new Intl.DateTimeFormat('en-GB', { timeZone: ctx.timezone, hour: '2-digit', minute: '2-digit' });
+    return (await this.schedule(ctx, day, addDays(day, 1))).filter((l) => !l.cancelled)
+      .map((l) => `${showNear(dayIn(ctx.timezone, l.startsAt), day)} ${time.format(l.startsAt)} dərs: ${l.course}`);
+  }
+
   createProgram(ctx: Ctx, input: ProgramInput) {
     return this.db.transaction(async (tx) => {
       const [row] = await tx.insert(programs).values({ ...input, companyId: ctx.companyId, userId: ctx.userId }).returning({ id: programs.id });

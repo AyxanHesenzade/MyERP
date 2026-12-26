@@ -5,6 +5,7 @@ import { dashboardModule } from '../../modules/dashboard/manifest';
 import { educationModule } from '../../modules/education/manifest';
 import { financeModule } from '../../modules/finance/manifest';
 import { goalsModule } from '../../modules/goals/manifest';
+import { learningModule } from '../../modules/learning/manifest';
 import { settingsModule } from '../../modules/settings/manifest';
 import { accessOf, useModules, type Access } from './access';
 import type { WebModule } from './types';
@@ -16,6 +17,7 @@ export const modules: WebModule[] = [
   clientsModule,
   careerModule,
   educationModule,
+  learningModule,
   assetsModule,
   goalsModule,
   settingsModule,

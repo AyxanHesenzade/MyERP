@@ -11,7 +11,7 @@ Son yenilənmə: 26.12.2026. Bu fayl ümumi mənzərəni verir, detallar [docs/]
 | BE | `apps/api` | Maliyyə, müştərilər, karyera, təhsil, əmlak, hədəflər |
 | FE | `apps/web` | Bütün bu şöbələrin ekranları |
 | DB | `apps/api/drizzle` | Supabase, migration 0000-0004 |
-| Vercel | [docs/deploy.md](docs/deploy.md) | Kod hazırdır, hələ çıxarılmayıb |
+| Vercel | [docs/deploy.md](docs/deploy.md) | Canlıdır: https://ayxan-erp.vercel.app |
 | Telegram bot | | Yalnız dizayn var |
 
 İşə salmaq: `pnpm app`, sonra http://127.0.0.1:3000.

@@ -10,6 +10,8 @@ export interface WebModule {
   icon: ReactNode;
   /** Sistem səhifəsi: `GET /modules`-da yoxdur, həmişə açıqdır. */
   system?: true;
+  /** Telefonda alt menyuda birbaşa görünür, qalanları "Daha çox"dadır. */
+  primary?: true;
   routes: { path: string; page: ComponentType }[];
   widgets?: Widget[];
   /** Yuxarı zolaqda göstərilən. */

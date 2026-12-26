@@ -156,6 +156,18 @@ export const notifications = core.table('notifications', {
   index('notifications_pending_ix').on(t.scheduledFor).where(sql`${t.sentAt} IS NULL`),
 ]);
 
+/** Bildirişə icazə verilmiş cihaz. Sessiya bağlananda ora daha göndərilmir. */
+export const pushSubscriptions = core.table('push_subscriptions', {
+  id: id(),
+  userId: uuid().notNull().references(() => users.id),
+  sessionId: uuid().notNull().references(() => sessions.id),
+  endpoint: text().notNull().unique(),
+  p256dh: text().notNull(),
+  auth: text().notNull(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+}, (t) => [index('push_subscriptions_user_ix').on(t.userId)]);
+
 export const events = core.table('events', {
   id: bigserial({ mode: 'bigint' }).primaryKey(),
   companyId: uuid().notNull().references(() => companies.id),

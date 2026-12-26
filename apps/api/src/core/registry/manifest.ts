@@ -21,6 +21,8 @@ export interface ModuleManifest {
   /** Modul aktiv olan hər şirkət üçün ayrıca çağırılır. */
   jobs?: { key: string; everyMinutes: number; run(get: Resolve, company: Company): Promise<void> }[];
   today?(get: Resolve, ctx: Ctx, day: string): Promise<TodayItem[]>;
+  /** Səhər bildirişinin əlavə sətirləri. */
+  morning?(get: Resolve, ctx: Ctx, day: string): Promise<string[]>;
   /** Modulun ilkin məlumatı. Hər açılışda çağırılır, ona görə təkrar yazmamalıdır. */
   setupCompany?(get: Resolve, tx: Tx, companyId: string): Promise<void>;
 }

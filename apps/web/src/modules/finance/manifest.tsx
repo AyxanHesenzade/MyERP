@@ -5,7 +5,7 @@ import type { WebModule } from '../../core/registry/types';
 const home = () => import('./widgets/home');
 
 export const financeModule: WebModule = {
-  key: 'finance', name: 'Maliyyə', path: '/finance', icon: <WalletOutlined />,
+  key: 'finance', name: 'Maliyyə', path: '/finance', icon: <WalletOutlined />, primary: true,
   routes: [{ path: '/finance', page: lazy(() => import('./pages/FinancePage')) }],
   topBar: lazy(() => home().then((m) => ({ default: m.AccountsBar }))),
   quickAdd: { title: 'Yeni əməliyyat', component: lazy(() => import('./forms/QuickAdd')) },

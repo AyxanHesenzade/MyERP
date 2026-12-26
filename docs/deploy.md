@@ -15,8 +15,9 @@ Brauzer yalnız FE ünvanını görür. `/api/...` sorğularını Vercel BE-yə 
 | Ad | Dəyər |
 |---|---|
 | `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | `apps/api/.env`-dəki ilə eyni |
-| `DB_PORT` | `6543` (transaction pooler; kompüterdə 5432 qalır) |
+| `DB_PORT` | `6543` (transaction pooler; kompüterdə 5432 qalır). 5432 yazılsa, `EMAXCONNSESSION` xətası ilə 500 verir |
 | `CRON_SECRET` | Uzun təsadüfi mətn, ən azı 16 simvol |
+| `VAPID_PRIVATE_KEY` | Bildiriş açarı, `apps/api/.env`-dəki ilə eyni. Dəyişsə, cihazlarda bildirişi yenidən açmaq lazımdır |
 
 `ADMIN_LOGIN`, `ADMIN_PASSWORD` və `PORT` ora yazılmır.
 
@@ -32,4 +33,5 @@ Yeni migration: əvvəl kompüterdə `pnpm db:migrate`, sonra `git push`. Bu əm
 ## Kompüterdəkindən fərqi
 
 - Avtomatik işləri cron çağırır: `/api/jobs/run`, hər gecə 00:00-00:59 Bakı vaxtı (pulsuz planda dəqiqəsi təxminidir).
+- Səhər bildirişi: `/api/jobs/morning`, hər gün 08:00-08:59 Bakı vaxtı. Kompüterdəki BE onu göndərmir.
 - Backup yazılmır. Lazım olanda kompüterdə `pnpm db:backup`.

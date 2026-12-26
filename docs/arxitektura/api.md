@@ -109,6 +109,25 @@ Həmişə yalnız sahibinindir.
 | POST | `/education/courses/:id/works` | `kind, title, dueOn, startsAt, weight, score, done` |
 | PATCH, DELETE | `/education/works/:id` | |
 
+## Bildiriş
+
+| Metod | Ünvan | İş |
+|---|---|---|
+| GET | `/push/key` | Açıq açar. Qoyulmayıbsa, `null` |
+| POST | `/push/subscribe` | `endpoint, p256dh, auth`. Cihaz hazırkı sessiyaya bağlanır |
+| POST | `/push/unsubscribe`, `/push/test` | `endpoint` |
+
+## Öyrənmə
+
+| Metod | Yol | Qeyd |
+|---|---|---|
+| GET | `/learning` | İstiqamətlər, son mövzu, dalbadal günlər, 35 günlük təqvim |
+| GET | `/learning/reviews` | Vaxtı çatmış təkrarlar |
+| GET | `/learning/tracks/:id/entries` | İstiqamətin mövzuları |
+| POST, PATCH, DELETE | `/learning/tracks`, `/:id` | Mövzusu varsa, silinmir: 409 |
+| POST, PATCH, DELETE | `/learning/entries`, `/:id` | `trackId, topic, note, onDay`. Gələcək gün: 400 |
+| POST | `/learning/entries/:id/review` | `remembered`. Vaxtı çatmayıbsa: 409 |
+
 ## Ümumi
 
 - Məbləğ mətn kimi göndərilir: `"6"`, `"6.50"`, `"6,50"`.

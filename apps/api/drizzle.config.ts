@@ -5,5 +5,5 @@ export default defineConfig({
   schema: ['./src/core/db/schema.ts', './src/modules/*/db/schema.ts'],
   out: './drizzle',
   casing: 'snake_case',
-  schemaFilter: ['core', 'finance', 'clients', 'career', 'education', 'assets', 'goals'],
+  schemaFilter: ['core', 'finance', 'clients', 'career', 'education', 'learning', 'assets', 'goals'],
 });
