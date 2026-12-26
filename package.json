@@ -1,0 +1,12 @@
+{
+  "name": "ayxan-erp",
+  "private": true,
+  "packageManager": "pnpm@11.12.0",
+  "scripts": {
+    "app": "pnpm --filter web build && pnpm --filter api start",
+    "api": "pnpm --filter api start",
+    "web": "pnpm --filter web dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
