@@ -23,7 +23,7 @@ Brauzer yalnız FE ünvanını görür. `/api/...` sorğularını Vercel BE-yə 
 ## Addımlar
 
 1. Kodu private GitHub reposuna göndər. `.env` `.gitignore`-dadır.
-2. Vercel-də əvvəl BE layihəsini yarat, dəyişənləri yaz, deploy et. `https://ayxan-erp-api.vercel.app/api/health` `{"status":"ok"}` verməlidir.
+2. Vercel-də əvvəl BE layihəsini yarat, dəyişənləri yaz, deploy et. `https://ayxan-erp-api-blue.vercel.app/api/health` `{"status":"ok"}` verməlidir.
 3. Ünvan başqa cür alınıbsa, `apps/web/vercel.json`-da `destination`-u dəyiş.
 4. FE layihəsini yarat və deploy et.
 
